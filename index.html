@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompuStore | Componentes para PC</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121a30;
+      --panel-2:#18233f;
+      --text:#eaf0ff;
+      --muted:#aeb9d8;
+      --accent:#5ea1ff;
+      --accent-2:#7ef0c2;
+      --border:#2a365c;
+      --chip:#22325f;
+      --danger:#ff8d8d;
+      --shadow:0 18px 40px rgba(0,0,0,.28);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#09101f 0%, #0d1430 55%, #0f1736 100%);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1180px,92%);margin:0 auto}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(12px);
+      background:rgba(9,16,31,.82);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;padding:14px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.2rem;
+    }
+    .brand-badge{
+      width:42px;height:42px;border-radius:12px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#7d8dff);
+      box-shadow:var(--shadow);
+      font-size:1.2rem;
+    }
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+    .nav-links a{
+      color:var(--muted);font-weight:600;padding:8px 10px;border-radius:10px;
+    }
+    .nav-links a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+    .hero{
+      padding:64px 0 40px;
+      display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;
+    }
+    .hero-card,.info-card,.category-card,.product-card,.chatbot-box,.footer-card{
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-card{padding:34px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;background:rgba(126,240,194,.12);
+      color:var(--accent-2);font-weight:700;font-size:.9rem;
+    }
+    h1{
+      margin:18px 0 14px;font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;
+    }
+    .hero p{color:var(--muted);font-size:1.06rem;line-height:1.6}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px 18px;border-radius:12px;font-weight:700;border:1px solid var(--border);
+      transition:.18s ease;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#7d8dff);color:white;border:none}
+    .btn-secondary{background:rgba(255,255,255,.04);color:var(--text)}
+    .btn:hover{transform:translateY(-1px)}
+    .hero-side{
+      display:grid;gap:16px;
+    }
+    .info-card{padding:22px}
+    .info-card h3{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .chip{
+      padding:8px 12px;border-radius:999px;background:var(--chip);
+      color:#dce5ff;font-weight:700;font-size:.9rem;border:1px solid var(--border);
+    }
+    section{padding:20px 0 30px}
+    .section-header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:12px 0 18px}
+    .section-header h2{margin:0;font-size:1.7rem}
+    .categories{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    }
+    .category-card{
+      padding:22px;display:flex;flex-direction:column;gap:12px;
+    }
+    .category-icon{
+      width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(94,161,255,.2),rgba(126,240,194,.18));
+      border:1px solid rgba(255,255,255,.08);font-size:1.3rem;
+    }
+    .category-card h3{margin:0}
+    .category-card p{margin:0;color:var(--muted);line-height:1.55}
+    .category-card a{margin-top:auto;color:var(--accent-2);font-weight:700}
+    .toolbar{
+      display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+      margin:12px 0 18px;
+    }
+    .filters{display:flex;gap:10px;flex-wrap:wrap}
+    .filter-btn{
+      border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);
+      padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700;
+    }
+    .filter-btn.active{background:linear-gradient(135deg,var(--accent),#7d8dff);border-color:transparent}
+    .search{
+      width:min(320px,100%);
+      background:rgba(255,255,255,.04);border:1px solid var(--border);
+      color:var(--text);padding:12px 14px;border-radius:12px;
+    }
+    .products{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    }
+    .product-card{
+      overflow:hidden;display:flex;flex-direction:column;
+    }
+    .product-media{
+      min-height:144px;padding:18px;
+      background:linear-gradient(135deg,#152347,#1f2f61);
+      display:grid;place-items:center;font-size:3rem;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .product-body{padding:18px;display:flex;flex-direction:column;gap:10px;height:100%}
+    .product-title{margin:0;font-size:1.03rem}
+    .product-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.93rem}
+    .price{font-size:1.2rem;font-weight:800}
+    .tag{
+      display:inline-flex;align-self:flex-start;padding:7px 10px;border-radius:999px;
+      background:rgba(126,240,194,.12);color:var(--accent-2);font-weight:700;font-size:.86rem;
+      border:1px solid rgba(126,240,194,.18);
+    }
+    .product-desc{color:var(--muted);line-height:1.5;font-size:.95rem}
+    .product-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+    .small-btn{
+      padding:10px 12px;border-radius:12px;border:1px solid var(--border);
+      background:rgba(255,255,255,.03);color:var(--text);font-weight:700;cursor:pointer;
+    }
+    .small-btn.primary{background:linear-gradient(135deg,var(--accent),#7d8dff);border:none}
+    .chatbot-wrap{
+      display:grid;grid-template-columns:1fr .95fr;gap:18px;align-items:stretch;
+    }
+    .chatbot-box{padding:24px}
+    .chatbot-box h3{margin-top:0}
+    .steps{
+      display:grid;gap:12px;margin-top:14px;
+    }
+    .step{
+      display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;
+      padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);
+    }
+    .step-num{
+      width:34px;height:34px;border-radius:10px;background:var(--chip);display:grid;place-items:center;font-weight:800;
+    }
+    .embed-box{
+      margin-top:18px;padding:14px;border-radius:14px;background:#0a1125;border:1px dashed #3e568f;
+      color:#d9e2ff;font-family:Consolas, monospace;font-size:.9rem;overflow:auto;
+    }
+    .notice{
+      margin-top:14px;padding:14px;border-radius:14px;background:rgba(94,161,255,.1);
+      color:#dbe8ff;border:1px solid rgba(94,161,255,.25);
+    }
+    footer{padding:28px 0 52px}
+    .footer-card{padding:22px}
+    .footer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .list{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.04);
+      border:1px solid var(--border);color:var(--muted);font-weight:700
+    }
+    .empty-state{
+      grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);
+      background:rgba(255,255,255,.03);border:1px dashed var(--border);border-radius:18px;
+    }
+
+    @media (max-width: 980px){
+      .hero,.chatbot-wrap,.footer-grid{grid-template-columns:1fr}
+      .categories,.products{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){
+      .nav{align-items:flex-start;flex-direction:column}
+      .categories,.products{grid-template-columns:1fr}
+      .section-header,.toolbar{align-items:flex-start;flex-direction:column}
+      .search{width:100%}
+      h1{font-size:2.2rem}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">🖥️</div>
+        <div>CompuStore</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#productos">Productos</a>
+        <a href="#chatbot">Chatbot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">⚡ Tienda demo para integrar Watson Assistant</div>
+        <h1>Venta de componentes para computadoras</h1>
+        <p>
+          Sitio web sencillo para mostrar categorías de hardware y permitir que un
+          chatbot recomiende componentes según el uso y el presupuesto del cliente.
+          Ideal para integrar tu asistente de IBM watsonx Assistant.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#productos">Ver productos</a>
+          <a class="btn btn-secondary" href="#chatbot">Integrar chatbot</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="info-card">
+          <h3>Componentes destacados</h3>
+          <div class="chips">
+            <span class="chip">CPU</span>
+            <span class="chip">GPU</span>
+            <span class="chip">RAM</span>
+            <span class="chip">SSD</span>
+          </div>
+          <p class="muted">
+            Las mismas categorías que usa tu bot para recomendar equipos gaming,
+            oficina y programación.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Cómo se usa el chatbot</h3>
+          <p class="muted">
+            El visitante entra al sitio, revisa productos y usa el asistente para
+            recibir una recomendación según sus necesidades y presupuesto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="categorias">
+      <div class="section-header">
+        <div>
+          <h2>Categorías principales</h2>
+          <div class="muted">Explora los componentes que recomienda el asistente.</div>
+        </div>
+      </div>
+
+      <div class="categories">
+        <article class="category-card">
+          <div class="category-icon">🧠</div>
+          <h3>Procesadores (CPU)</h3>
+          <p>Opciones Intel y AMD para equipos de oficina, gaming y programación.</p>
+          <a href="#productos" data-filter-link="cpu">Ver procesadores →</a>
+        </article>
+
+        <article class="category-card">
+          <div class="category-icon">🎮</div>
+          <h3>Tarjetas gráficas (GPU)</h3>
+          <p>Modelos de entrada, media y alta gama para jugar o trabajar con gráficos.</p>
+          <a href="#productos" data-filter-link="gpu">Ver tarjetas →</a>
+        </article>
+
+        <article class="category-card">
+          <div class="category-icon">💾</div>
+          <h3>Memoria RAM</h3>
+          <p>Módulos de 8 GB, 16 GB y 32 GB para distintos presupuestos y necesidades.</p>
+          <a href="#productos" data-filter-link="ram">Ver memoria →</a>
+        </article>
+
+        <article class="category-card">
+          <div class="category-icon">⚡</div>
+          <h3>Almacenamiento SSD</h3>
+          <p>Unidades SSD rápidas para mejorar arranque, carga de juegos y productividad.</p>
+          <a href="#productos" data-filter-link="ssd">Ver almacenamiento →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="section-header">
+        <div>
+          <h2>Catálogo de productos</h2>
+          <div class="muted">Sitio demo con filtros simples por componente.</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="cpu">CPU</button>
+          <button class="filter-btn" data-filter="gpu">GPU</button>
+          <button class="filter-btn" data-filter="ram">RAM</button>
+          <button class="filter-btn" data-filter="ssd">SSD</button>
+        </div>
+        <input class="search" id="searchInput" type="text" placeholder="Buscar producto..." />
+      </div>
+
+      <div class="products" id="productGrid">
+        <article class="product-card" data-category="cpu" data-name="AMD Ryzen 5 7600">
+          <div class="product-media">🧠</div>
+          <div class="product-body">
+            <span class="tag">CPU</span>
+            <h3 class="product-title">AMD Ryzen 5 7600</h3>
+            <div class="product-meta"><span>6 núcleos</span><span>Gaming / productividad</span></div>
+            <div class="price">$4,899 MXN</div>
+            <div class="product-desc">Excelente para gaming de gama media y programación general.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="cpu" data-name="Intel Core i5-14400F">
+          <div class="product-media">🧠</div>
+          <div class="product-body">
+            <span class="tag">CPU</span>
+            <h3 class="product-title">Intel Core i5-14400F</h3>
+            <div class="product-meta"><span>10 núcleos</span><span>Gaming / oficina avanzada</span></div>
+            <div class="price">$4,699 MXN</div>
+            <div class="product-desc">Buena opción para equipos balanceados con excelente rendimiento.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="gpu" data-name="NVIDIA GeForce RTX 4060">
+          <div class="product-media">🎮</div>
+          <div class="product-body">
+            <span class="tag">GPU</span>
+            <h3 class="product-title">NVIDIA GeForce RTX 4060</h3>
+            <div class="product-meta"><span>8 GB VRAM</span><span>Gaming 1080p</span></div>
+            <div class="price">$7,899 MXN</div>
+            <div class="product-desc">Perfecta para recomendaciones gaming de presupuesto medio.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="gpu" data-name="GTX 1650">
+          <div class="product-media">🎮</div>
+          <div class="product-body">
+            <span class="tag">GPU</span>
+            <h3 class="product-title">GeForce GTX 1650</h3>
+            <div class="product-meta"><span>4 GB VRAM</span><span>Entrada</span></div>
+            <div class="price">$3,699 MXN</div>
+            <div class="product-desc">Opción de entrada para gaming básico y presupuestos bajos.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="ram" data-name="Memoria RAM 16GB DDR5">
+          <div class="product-media">💾</div>
+          <div class="product-body">
+            <span class="tag">RAM</span>
+            <h3 class="product-title">Memoria RAM 16 GB DDR5</h3>
+            <div class="product-meta"><span>5600 MT/s</span><span>Gama media</span></div>
+            <div class="price">$1,699 MXN</div>
+            <div class="product-desc">Capacidad ideal para gaming y programación general.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="ram" data-name="Memoria RAM 32GB DDR5">
+          <div class="product-media">💾</div>
+          <div class="product-body">
+            <span class="tag">RAM</span>
+            <h3 class="product-title">Memoria RAM 32 GB DDR5</h3>
+            <div class="product-meta"><span>6000 MT/s</span><span>Alta gama</span></div>
+            <div class="price">$3,299 MXN</div>
+            <div class="product-desc">Recomendada para programación pesada, IA o multitarea intensiva.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="ssd" data-name="SSD NVMe 1TB">
+          <div class="product-media">⚡</div>
+          <div class="product-body">
+            <span class="tag">SSD</span>
+            <h3 class="product-title">SSD NVMe 1 TB</h3>
+            <div class="product-meta"><span>PCIe 4.0</span><span>Velocidad alta</span></div>
+            <div class="price">$1,499 MXN</div>
+            <div class="product-desc">Ideal para reducir tiempos de carga y mejorar la respuesta del sistema.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="ssd" data-name="SSD SATA 512GB">
+          <div class="product-media">⚡</div>
+          <div class="product-body">
+            <span class="tag">SSD</span>
+            <h3 class="product-title">SSD SATA 512 GB</h3>
+            <div class="product-meta"><span>Económico</span><span>Entrada</span></div>
+            <div class="price">$799 MXN</div>
+            <div class="product-desc">Buena opción para presupuestos bajos y equipos de oficina.</div>
+            <div class="product-actions">
+              <button class="small-btn primary">Comprar</button>
+              <button class="small-btn">Detalles</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="chatbot">
+      <div class="section-header">
+        <div>
+          <h2>Integración del chatbot</h2>
+          <div class="muted">Espacio preparado para pegar el script de IBM watsonx Assistant.</div>
+        </div>
+      </div>
+
+      <div class="chatbot-wrap">
+        <div class="chatbot-box">
+          <h3>Cómo integrarlo en esta página</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                Ve a <strong>Integrations → Web chat</strong> en Watson Assistant.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                Copia el script de embebido que te da IBM.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                Pégalo donde se indica al final de este archivo, antes de cerrar la etiqueta <strong>&lt;/body&gt;</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="embed-box">
+&lt;!-- Pega aquí tu script de Watson Assistant antes de cerrar body --&gt;
+          </div>
+
+          <div class="notice">
+            Sugerencia: deja este sitio como catálogo demo y usa el chatbot para recomendar
+            componentes según el uso: gaming, oficina o programación, con presupuesto bajo, medio o alto.
+          </div>
+        </div>
+
+        <div class="chatbot-box">
+          <h3>Ejemplos de preguntas para el usuario</h3>
+          <div class="pill-row">
+            <span class="pill">Quiero una PC para gaming</span>
+            <span class="pill">Necesito una computadora para oficina</span>
+            <span class="pill">Busco una PC para programación</span>
+            <span class="pill">Presupuesto bajo</span>
+            <span class="pill">Presupuesto medio</span>
+            <span class="pill">Presupuesto alto</span>
+          </div>
+          <ul class="list">
+            <li>El catálogo y el chatbot se complementan para simular una tienda real.</li>
+            <li>El diseño es simple y está listo para mostrarse al maestro.</li>
+            <li>Puedes cambiar productos, precios y textos sin afectar la integración del bot.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-card">
+          <h3>CompuStore</h3>
+          <p class="muted">
+            Sitio demo para proyecto escolar con categorías de CPU, GPU, RAM y SSD,
+            listo para integrar un chatbot de recomendación con IBM watsonx Assistant.
+          </p>
+        </div>
+        <div class="footer-card">
+          <h3>Entrega sugerida</h3>
+          <p class="muted">
+            Publica este archivo en GitHub Pages y luego integra el script del chatbot.
+            Así tendrás un enlace público funcional para revisión.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const products = document.querySelectorAll('.product-card');
+    const searchInput = document.getElementById('searchInput');
+    const grid = document.getElementById('productGrid');
+    const filterLinks = document.querySelectorAll('[data-filter-link]');
+    let currentFilter = 'all';
+
+    function renderProducts() {
+      const search = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      products.forEach(card => {
+        const category = card.dataset.category;
+        const name = card.dataset.name.toLowerCase();
+        const matchesFilter = currentFilter === 'all' || category === currentFilter;
+        const matchesSearch = name.includes(search);
+        const show = matchesFilter && matchesSearch;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visibleCount++;
+      });
+
+      const oldEmpty = document.querySelector('.empty-state');
+      if (oldEmpty) oldEmpty.remove();
+
+      if (visibleCount === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'No se encontraron productos con ese filtro o búsqueda.';
+        grid.appendChild(empty);
+      }
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', renderProducts);
+
+    filterLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const target = link.dataset.filterLink;
+        currentFilter = target;
+        filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === target));
+        renderProducts();
+      });
+    });
+
+    renderProducts();
+  </script>
+
+<script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "74cba125-1e2f-407d-a551-f1c429b77422", // The ID of this integration.
+    region: "au-syd", // The region your integration is hosted in.
+    serviceInstanceID: "65119411-ffc8-43ff-a583-18e8a391e19c", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+
+</body>
+</html>
